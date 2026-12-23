@@ -32,5 +32,8 @@ let testValue: any;
 testValue = 100;
 testValue = true;
 testValue = 'hello';
+testValue = 200;
+testValue += 'Debug';
 
-console.log(testValue);
+console.log(testValue); // 200Debug
+console.log(typeof testValue); // string
