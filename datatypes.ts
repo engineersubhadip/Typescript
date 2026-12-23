@@ -54,13 +54,13 @@ function throwElementException(locator: string): never {
 	throw new Error(locator + ' is not found');
 }
 
-throwElementException('loginBtn');
+// throwElementException('loginBtn');
 
 function throwEnvException(env: string): never {
 	throw new Error('Invalid env ' + env);
 }
 
-throwEnvException('dev');
+// throwEnvException('dev');
 
 // union types
 
@@ -72,3 +72,14 @@ id = 'DasUat';
 
 console.log(id);
 console.log(typeof id);
+
+// Arrays
+// Array of numbers
+let marks: number[] = [10, 20, 30];
+console.log(marks);
+console.log(typeof marks);
+
+// Array might contain string or numbers or both
+let list: (string | number)[] = [12, '13'];
+console.log(list);
+console.log(typeof list);
