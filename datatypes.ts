@@ -27,8 +27,10 @@ distance += 12n;
 
 console.log(distance);
 
-// Any
+// Any [We can also use unknown {Latest : Both are same, but better use unknown}]
 let testValue: any;
+console.log(typeof testValue); // undefined
+
 testValue = 100;
 testValue = true;
 testValue = 'hello';
