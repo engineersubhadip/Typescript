@@ -47,3 +47,17 @@ function greetUser(userName: string): void {
 }
 
 greetUser('Subhadip');
+
+// never : used to throw exceptions
+
+function throwElementException(locator: string): never {
+	throw new Error(locator + ' is not found');
+}
+
+throwElementException('loginBtn');
+
+function throwEnvException(env: string): never {
+	throw new Error('Invalid env ' + env);
+}
+
+throwEnvException('dev');
