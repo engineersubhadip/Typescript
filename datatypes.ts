@@ -16,3 +16,21 @@ console.log(username);
 let isActive: boolean = true;
 console.log(isActive);
 console.log(typeof isActive);
+
+let user = null;
+let x = undefined;
+
+// Big-int
+let distance: bigint = 100n;
+
+distance += 12n;
+
+console.log(distance);
+
+// Any
+let testValue: any;
+testValue = 100;
+testValue = true;
+testValue = 'hello';
+
+console.log(testValue);
