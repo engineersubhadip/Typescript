@@ -39,3 +39,11 @@ testValue += 'Debug';
 
 console.log(testValue); // 200Debug
 console.log(typeof testValue); // string
+
+// void : Used in functions [signifying no return type]
+
+function greetUser(userName: string): void {
+	console.log(`${userName}, welcome to Ubisoft !`);
+}
+
+greetUser('Subhadip');
