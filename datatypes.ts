@@ -79,7 +79,22 @@ let marks: number[] = [10, 20, 30];
 console.log(marks);
 console.log(typeof marks);
 
-// Array might contain string or numbers or both
+// Array might contain string or numbers or both : Dynamic Array
 let list: (string | number)[] = [12, '13'];
 console.log(list);
 console.log(typeof list);
+
+// Tuple : Fixed length array with specific types : Static Array
+let myUser: [string, number] = ['somika', 34.44];
+console.log(myUser);
+console.log(myUser.length); // 2
+
+let person: [string, string, number, boolean] = [
+	'somika',
+	'singh',
+	34.44,
+	false,
+];
+
+console.log(person);
+console.log(typeof person); // object
