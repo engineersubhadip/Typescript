@@ -98,3 +98,32 @@ let person: [string, string, number, boolean] = [
 
 console.log(person);
 console.log(typeof person); // object
+
+// object
+// 1. Create custom type for my newUser obj : Using Type alias
+type userType = {
+	name: string;
+	readonly salary: number; // Someone cannot manipulate value of salary [Update or delete]
+	isActive: boolean;
+	city: string;
+};
+
+let newUser: userType = {
+	city: 'Bangalore',
+	name: 'somika',
+	salary: 34.44,
+	isActive: false,
+};
+
+newUser.city = 'Vadodara';
+
+console.log(newUser);
+
+// newUser.salary = 35.2; // Cannot do this, since salary is read only
+
+// We can create our own custom types for normal variables as well
+
+type orderIDType = string | number;
+
+let orderID: orderIDType = 12;
+orderID = '123';
