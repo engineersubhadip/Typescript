@@ -17,5 +17,10 @@
   "bugs": {
     "url": "https://github.com/engineersubhadip/Typescript/issues"
   },
-  "homepage": "https://github.com/engineersubhadip/Typescript#readme"
+  "homepage": "https://github.com/engineersubhadip/Typescript#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
 }
