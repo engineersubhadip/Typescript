@@ -61,3 +61,14 @@ function throwEnvException(env: string): never {
 }
 
 throwEnvException('dev');
+
+// union types
+
+let id: number | string; // If we want to store boolean then | boolean like this ....
+
+id = 12;
+id = 'DasUat';
+// id = false; Since we can store only number or string, boolean will throw compilation error.
+
+console.log(id);
+console.log(typeof id);
