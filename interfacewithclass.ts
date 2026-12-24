@@ -3,7 +3,7 @@ interface WHO {
 }
 
 interface USMedical extends WHO {
-	minFee: number;
+	readonly minFee: number;
 	physio(): void;
 	cardio(): void;
 	emergency(): void;
@@ -55,8 +55,9 @@ class FortisHospital implements USMedical, UKMedical, IndianMedical {
 	}
 }
 
-// const fortisHosp: FortisHospital = new FortisHospital();
-// fortisHosp.gastro();
+const fortisHosp: FortisHospital = new FortisHospital();
+fortisHosp.gastro();
+console.log(fortisHosp.minFee);
 
 // Top casting is allowed in Interface
 // Parent object/interface ref = Store object of Child Class / Class which implements an interface
