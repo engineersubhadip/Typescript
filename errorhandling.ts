@@ -21,12 +21,18 @@ console.log(result1);
 
 // Parsing : json to JS obj
 
+// 1. We can write try, without catch, only if we write finally
+// 2. Multiple catch blocks are not allowed
+
 function parsing(): void {
 	try {
-		const result = JSON.parse('Hello World');
+		// const result = JSON.parse('Hello World');
+		const result = JSON.parse('{"name" : "Somika"}');
 		console.log(result);
 	} catch (error: any) {
 		console.log('Error encountered : ', error);
+	} finally {
+		console.log('Close DB connection....');
 	}
 }
 
