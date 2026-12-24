@@ -16,5 +16,19 @@ function divide(a: number, b: number): number {
 const result1 = divide(4, 2);
 console.log(result1);
 
-const result2 = divide(4, 0);
-console.log(result2);
+// const result2 = divide(4, 0);
+// console.log(result2);
+
+// Parsing : json to JS obj
+
+function parsing(): void {
+	try {
+		const result = JSON.parse('Hello World');
+		console.log(result);
+	} catch (error: any) {
+		console.log('Error encountered : ', error);
+	}
+}
+
+parsing();
+console.log('Somika says hello !'); // This line will still execute, since we have used try-catch block
