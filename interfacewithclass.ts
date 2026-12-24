@@ -1,22 +1,30 @@
-interface USMedical {
+interface WHO {
+	screeningTest(): void;
+}
+
+interface USMedical extends WHO {
 	physio(): void;
 	cardio(): void;
 	emergency(): void;
 }
 
-interface UKMedical {
+interface UKMedical extends WHO {
 	ent(): void;
 	oncology(): void;
 	emergency(): void;
 }
 
-interface IndianMedical {
+interface IndianMedical extends WHO {
 	dental(): void;
 	pedia(): void;
 	emergency(): void;
 }
 
 class FortisHospital implements USMedical, UKMedical, IndianMedical {
+	// Common method
+	screeningTest(): void {
+		console.log('screening test department of Fortis');
+	}
 	// Common method
 	emergency(): void {
 		console.log('emergency department of Fortis');
