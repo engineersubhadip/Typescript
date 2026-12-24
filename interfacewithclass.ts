@@ -3,6 +3,7 @@ interface WHO {
 }
 
 interface USMedical extends WHO {
+	minFee: number;
 	physio(): void;
 	cardio(): void;
 	emergency(): void;
@@ -21,6 +22,7 @@ interface IndianMedical extends WHO {
 }
 
 class FortisHospital implements USMedical, UKMedical, IndianMedical {
+	minFee: number = 10;
 	// Common method
 	screeningTest(): void {
 		console.log('screening test department of Fortis');
