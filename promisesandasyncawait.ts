@@ -88,6 +88,7 @@ async function keepAddingNumber(): Promise<void> {
 keepAddingNumber();
 */
 
+/*
 // Promise.all()
 
 const promise1: Promise<string> = Promise.resolve('Data from api 1');
@@ -98,3 +99,18 @@ Promise.all([promise1, promise2, promise3]).then((val: string[]) => {
 	console.log('All promises resolved');
 	console.log(val);
 });
+*/
+
+// Promise.all() : Failure case
+const promise1: Promise<string> = Promise.resolve('Data from api 1');
+const promise2: Promise<string> = Promise.reject('API 2 failure');
+const promise3: Promise<string> = Promise.resolve('Data from api 3');
+
+Promise.all([promise1, promise2, promise3])
+	.then((val: string[]) => {
+		console.log('All promises resolved');
+		console.log(val);
+	})
+	.catch((error: any) => {
+		console.log('Promise failure ', error);
+	});
