@@ -106,11 +106,24 @@ const promise1: Promise<string> = Promise.resolve('Data from api 1');
 const promise2: Promise<string> = Promise.reject('API 2 failure');
 const promise3: Promise<string> = Promise.resolve('Data from api 3');
 
-Promise.all([promise1, promise2, promise3])
-	.then((val: string[]) => {
-		console.log('All promises resolved');
-		console.log(val);
-	})
-	.catch((error: any) => {
-		console.log('Promise failure ', error);
-	});
+// Promise.all([promise1, promise2, promise3])
+// 	.then((val: string[]) => {
+// 		console.log('All promises resolved');
+// 		console.log(val);
+// 	})
+// 	.catch((error: any) => {
+// 		console.log('Promise failure ', error);
+// 	});
+
+async function captureParallelAPICalls(): Promise<void> {
+	try {
+		const data = await Promise.all([promise1, promise2, promise3]);
+		console.log(data);
+	} catch (error: any) {
+		console.log('API failure....', error);
+	} finally {
+		console.log('Cleaning up resources....');
+	}
+}
+
+captureParallelAPICalls();
