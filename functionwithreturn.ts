@@ -51,14 +51,14 @@ getUserData('DasSdd').then((val: string) => {
 	console.log('Details :- ', val);
 });
 
-const captureUserDetails = (
-	username: string,
-): Promise<{ name: string; age: number }> => {
+type userType = { name: string; age: number };
+
+const captureUserDetails = (username: string): Promise<userType> => {
 	return new Promise((resolve, reject) => {
 		console.log('We are currently fetching user details');
 		setTimeout(() => {
 			console.log('User details fetched successfully');
-			let user = {
+			let user: userType = {
 				name: 'Somika',
 				age: 28,
 			};
@@ -67,7 +67,24 @@ const captureUserDetails = (
 	});
 };
 
-captureUserDetails('Somak').then((val) => {
-	console.log('Promise resolved');
-	console.log(val);
-});
+// Via Promise chaining....
+
+// captureUserDetails('Somak').then((val: userType) => {
+// 	console.log('Promise resolved');
+// 	console.log(val);
+// });
+
+// Async Await
+
+async function captureUserDetailsInfo(): Promise<undefined> {
+	try {
+		const userData: userType = await captureUserDetails('Somak');
+		console.log(userData);
+	} catch (error: any) {
+		console.log(error);
+	} finally {
+		console.log('Cleaning up resources....');
+	}
+}
+
+captureUserDetailsInfo();
