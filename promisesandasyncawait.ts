@@ -1,0 +1,100 @@
+/* : Promises : Question 1
+const weatherPromise: Promise<string> = new Promise((resolve, reject) => {
+	console.log('Checking weather ....');
+	const isSunny: boolean = true;
+	if (isSunny) {
+		resolve('Perfect weather for picnic');
+	} else {
+		reject('Better stay indoors');
+	}
+});
+
+// Via Promise chaining
+// weatherPromise
+// 	.then((val: string) => {
+// 		console.log('Promise resolved');
+// 		console.log(val);
+// 	})
+// 	.catch((error: any) => {
+// 		console.log('Promise rejected');
+// 		console.log(error);
+// 	});
+
+// Async await
+
+async function getWeatherData(): Promise<void> {
+	try {
+		const weatherData: string = await weatherPromise;
+		console.log(weatherData);
+	} catch (error: any) {
+		console.log(error);
+	} finally {
+		console.log('Cleaning up resources...');
+	}
+}
+
+getWeatherData();
+*/
+
+/* : Promises : Question 5
+const addTenAfter1Sec = (num: number): Promise<number> => {
+	return new Promise((resolve, reject) => {
+		setTimeout(() => {
+			resolve(num + 10);
+		}, 1000);
+	});
+};
+
+// Via Promise chain
+
+addTenAfter1Sec(5)
+	.then((val: number) => {
+		console.log('Resolved the 1st promise with value ', val);
+		return addTenAfter1Sec(val);
+	})
+	.then((val: number) => {
+		console.log('Resolved the 2nd promise with value ', val);
+		return addTenAfter1Sec(val);
+	})
+	.then((val: number) => {
+		console.log('Resolved the final promise with value ', val);
+	})
+	.catch((error: any) => {
+		console.log('Promise rejected ! ', error);
+	})
+	.finally(() => {
+		console.log('Cleaning up resources ....');
+	});
+
+   // Via async await
+
+async function keepAddingNumber(): Promise<void> {
+	try {
+		const firstCall = await addTenAfter1Sec(5);
+		console.log('After 1st promise resolve, value : ', firstCall);
+
+		const secondCall = await addTenAfter1Sec(firstCall);
+		console.log('After 2nd promise resolve, value : ', secondCall);
+
+		const thirdCall = await addTenAfter1Sec(secondCall);
+		console.log('After 3rd promise resolve, value : ', thirdCall);
+	} catch (error: any) {
+		console.log('Encountered promise failure....', error);
+	} finally {
+		console.log('Cleaning up resources...');
+	}
+}
+
+keepAddingNumber();
+*/
+
+// Promise.all()
+
+const promise1: Promise<string> = Promise.resolve('Data from api 1');
+const promise2: Promise<string> = Promise.resolve('Data from api 2');
+const promise3: Promise<string> = Promise.resolve('Data from api 3');
+
+Promise.all([promise1, promise2, promise3]).then((val: string[]) => {
+	console.log('All promises resolved');
+	console.log(val);
+});
