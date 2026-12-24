@@ -50,3 +50,24 @@ getUserData('DasSdd').then((val: string) => {
 	console.log('Promise resolved');
 	console.log('Details :- ', val);
 });
+
+const captureUserDetails = (
+	username: string,
+): Promise<{ name: string; age: number }> => {
+	return new Promise((resolve, reject) => {
+		console.log('We are currently fetching user details');
+		setTimeout(() => {
+			console.log('User details fetched successfully');
+			let user = {
+				name: 'Somika',
+				age: 28,
+			};
+			resolve(user);
+		}, 5000);
+	});
+};
+
+captureUserDetails('Somak').then((val) => {
+	console.log('Promise resolved');
+	console.log(val);
+});
