@@ -101,6 +101,8 @@ Promise.all([promise1, promise2, promise3]).then((val: string[]) => {
 });
 */
 
+/*
+
 // Promise.all() : Failure case
 const promise1: Promise<string> = Promise.resolve('Data from api 1');
 const promise2: Promise<string> = Promise.reject('API 2 failure');
@@ -127,3 +129,50 @@ async function captureParallelAPICalls(): Promise<void> {
 }
 
 captureParallelAPICalls();
+
+*/
+
+const readFile = (filename: string): Promise<string> => {
+	return new Promise((resolve, reject) => {
+		console.log(`Reading data from file -> ${filename}`);
+		setTimeout(() => {
+			console.log('Data has been read');
+			resolve('The new data center is going to be built in Wisconsin');
+		}, 1000);
+	});
+};
+
+const processFileContent = (filecontent: string): Promise<string> => {
+	return new Promise((resolve, reject) => {
+		console.log('Processing file content');
+		setTimeout(() => {
+			resolve('Processed : ' + filecontent);
+		}, 1000);
+	});
+};
+
+const saveFile = (processedContent: string): Promise<string> => {
+	return new Promise((resolve, reject) => {
+		console.log('Saving the file');
+		setTimeout(() => {
+			resolve('Saved : ' + processedContent);
+		}, 1000);
+	});
+};
+
+async function fileOperation(): Promise<void> {
+	try {
+		const fileContent = await readFile('data.txt');
+		console.log('File content is : ' + fileContent);
+		const processedContent = await processFileContent(fileContent);
+		console.log(processedContent);
+		const saveFileStatus = await saveFile(processedContent);
+		console.log(saveFileStatus);
+	} catch (error: any) {
+		console.log('Operation failed ', error);
+	} finally {
+		console.log('Cleaning up resources...');
+	}
+}
+
+fileOperation();
