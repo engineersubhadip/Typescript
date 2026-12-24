@@ -127,3 +127,10 @@ type orderIDType = string | number;
 
 let orderID: orderIDType = 12;
 orderID = '123';
+
+function greetNewUser(userName: string): void {
+	console.log(`Hello ${userName}, welcome to the family....`);
+	return;
+}
+
+greetNewUser('Somika');
