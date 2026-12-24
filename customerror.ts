@@ -14,7 +14,7 @@ switch (browserName) {
 		console.log('Launch the Chrome browser');
 		break;
 	default:
-		throw new BrowserError('Please provide valid browser');
+		throw new BrowserError('Please provide valid browser :' + browserName);
 }
 
 console.log('enter the app url');
