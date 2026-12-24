@@ -38,3 +38,10 @@ function parsing(): void {
 
 parsing();
 console.log('Somika says hello !'); // This line will still execute, since we have used try-catch block
+
+// never return type is used to denote that func is throwing error
+function m1(): never {
+	throw new Error('Some error');
+}
+
+m1();
