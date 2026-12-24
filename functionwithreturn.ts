@@ -35,3 +35,18 @@ getNumber()
 	.catch((error: string) => {
 		console.log(error);
 	});
+
+const getUserData = (username: string): Promise<string> => {
+	return new Promise((resolve, reject) => {
+		console.log('We are downloading the userdetails for user: ', username);
+		setTimeout(() => {
+			console.log('Download complete');
+			resolve('User is active but, currently on furlough.');
+		}, 5000);
+	});
+};
+
+getUserData('DasSdd').then((val: string) => {
+	console.log('Promise resolved');
+	console.log('Details :- ', val);
+});
