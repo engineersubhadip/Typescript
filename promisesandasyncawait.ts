@@ -132,6 +132,7 @@ captureParallelAPICalls();
 
 */
 
+/* : File operation
 const readFile = (filename: string): Promise<string> => {
 	return new Promise((resolve, reject) => {
 		console.log(`Reading data from file -> ${filename}`);
@@ -176,3 +177,41 @@ async function fileOperation(): Promise<void> {
 }
 
 fileOperation();
+*/
+
+// Retry logic
+
+function getRandomNumber(): number {
+	return Math.floor(Math.random() * 10);
+}
+
+const unreliableAPI = (maxRetryCount: number) => {
+	console.log('Attempt number ', maxRetryCount);
+
+	if (maxRetryCount <= 0) {
+		return Promise.reject('API is unstable to fetch data from....');
+	}
+	return new Promise((resolve, reject) => {
+		setTimeout(() => {
+			const randNum = getRandomNumber();
+			if (randNum % 2 === 0) {
+				resolve('Data fetched !');
+			} else {
+				resolve(unreliableAPI(maxRetryCount - 1));
+			}
+		}, 3000);
+	});
+};
+
+async function getAPIData(): Promise<void> {
+	try {
+		const data = await unreliableAPI(3);
+		console.log(data);
+	} catch (error: any) {
+		console.log('Error encountered : ', error);
+	} finally {
+		console.log('Cleaning up resources....');
+	}
+}
+
+getAPIData();
