@@ -179,6 +179,7 @@ async function fileOperation(): Promise<void> {
 fileOperation();
 */
 
+/*
 // Retry logic
 
 function getRandomNumber(): number {
@@ -215,3 +216,31 @@ async function getAPIData(): Promise<void> {
 }
 
 getAPIData();
+*/
+// Async Await HW :-
+const generateRandomTemp = (): number => {
+	return Math.floor(Math.random() * 10) + 30;
+};
+const fetchWeatherData = (location: string): Promise<string> => {
+	return new Promise((resolve, reject) => {
+		console.log('Fetching weather details for ', location);
+		setTimeout(() => {
+			console.log('Weather details fetched !');
+			const content = `${location} is currently at ${generateRandomTemp()}`;
+			resolve(content);
+		}, 5000);
+	});
+};
+
+async function getWeatherInfo(location: string): Promise<void> {
+	try {
+		const weatherData: string = await fetchWeatherData(location);
+		console.log(weatherData);
+	} catch (error: any) {
+		console.log(error);
+	} finally {
+		console.log('Cleaning up resources....');
+	}
+}
+
+getWeatherInfo('Kochi');
