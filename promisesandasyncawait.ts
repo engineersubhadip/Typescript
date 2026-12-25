@@ -218,6 +218,8 @@ async function getAPIData(): Promise<void> {
 getAPIData();
 */
 // Async Await HW :-
+
+/* : Homework 1
 const generateRandomTemp = (): number => {
 	return Math.floor(Math.random() * 10) + 30;
 };
@@ -244,3 +246,59 @@ async function getWeatherInfo(location: string): Promise<void> {
 }
 
 getWeatherInfo('Kochi');
+*/
+
+// Homework 2
+
+const getUserId = (username: string): Promise<string> => {
+	return new Promise((resolve, reject) => {
+		console.log('Fetching userid for :', username);
+		setTimeout(() => {
+			console.log('user id fetched');
+			const content: string = username + '@092';
+			resolve(content);
+		}, 2000);
+	});
+};
+
+const getUserProfileInfo = (userid: string): Promise<string> => {
+	return new Promise((resolve, reject) => {
+		console.log('Fetching user profile info for :', userid);
+		setTimeout(() => {
+			console.log('Profile info fetched');
+			const content: string = userid + 'is logged in yesterday';
+			resolve(content);
+		}, 3500);
+	});
+};
+
+const getUserPosts = (userid: string): Promise<string[]> => {
+	return new Promise((resolve, reject) => {
+		console.log('Fetching user posts for :', userid);
+		setTimeout(() => {
+			console.log('Fetched user posts');
+			const userPosts: string[] = ['Post1', 'Post2'];
+			resolve(userPosts);
+		}, 5000);
+	});
+};
+
+async function getCompleteUserInfo(username: string): Promise<void> {
+	try {
+		const userid = await getUserId(username);
+		console.log('User id : ', userid);
+		const [profileInfo, profilePosts] = await Promise.all([
+			getUserProfileInfo(userid),
+			getUserPosts(userid),
+		]);
+		console.log(
+			`User Profile Info : ${profileInfo} \n User Posts : ${profilePosts}`,
+		);
+	} catch (error: any) {
+		console.log('error : ', error);
+	} finally {
+		console.log('Cleaning up resources...');
+	}
+}
+
+getCompleteUserInfo('Dmbbk');
